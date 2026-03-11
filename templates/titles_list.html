@@ -1,0 +1,42 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>Titles</h1>
+  <a class="btn primary" href="{{ url_for('titles_new') }}">Add Title</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Author</th>
+      <th>Publisher</th>
+      <th>Pages</th>
+      <th>Size</th>
+      <th>Total Copies</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in titles %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.name }}</td>
+      <td>{{ t.category_name or '-' }}</td>
+      <td>{{ t.author }}</td>
+      <td>{{ t.publisher }}</td>
+      <td>{{ t.pages or '-' }}</td>
+      <td>{{ t.size }}</td>
+      <td>{{ t.total_copies }}</td>
+      <td class="actions">
+        <a class="btn" href="{{ url_for('titles_edit', title_id=t.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('titles_delete', title_id=t.id) }}" onsubmit="return confirm('Delete title?');">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

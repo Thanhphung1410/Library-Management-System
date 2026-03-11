@@ -1,0 +1,23 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>{% if user %}Edit User{% else %}Add User{% endif %}</h1>
+<form method="post" class="form">
+  <label>Username
+    <input type="text" name="username" value="{{ user.username if user }}" required />
+  </label>
+  <label>Full Name
+    <input type="text" name="full_name" value="{{ user.full_name if user }}" required />
+  </label>
+  <label>Role
+    {% set role = user.role if user else 'librarian' %}
+    <select name="role" required>
+      <option value="librarian" {% if role == 'librarian' %}selected{% endif %}>librarian</option>
+      <option value="admin" {% if role == 'admin' %}selected{% endif %}>admin</option>
+    </select>
+  </label>
+  <label>Password {% if user %}(leave blank to keep){% endif %}
+    <input type="password" name="password" />
+  </label>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+{% endblock %}

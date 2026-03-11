@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Library Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">Library Management System</div>
+    {% if session.get('user_id') %}
+    <div class="user">
+      <span>{{ session.get('full_name') }}</span>
+      <a class="btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+    {% endif %}
+  </header>
+
+  {% if session.get('user_id') %}
+  <nav class="nav">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('readers_list') }}">Readers</a>
+    <a href="{{ url_for('categories_list') }}">Categories</a>
+    <a href="{{ url_for('titles_list') }}">Titles</a>
+    <a href="{{ url_for('copies_list') }}">Copies</a>
+    <a href="{{ url_for('loans_list') }}">Loans</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    {% if session.get('role') == 'admin' %}
+    <a href="{{ url_for('users_list') }}">Users</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+
+  <main class="content">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for msg in messages %}
+            <div class="flash-item">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

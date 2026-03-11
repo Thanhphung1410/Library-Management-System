@@ -1,0 +1,13 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>{% if category %}Edit Category{% else %}Add Category{% endif %}</h1>
+<form method="post" class="form">
+  <label>Name
+    <input type="text" name="name" value="{{ category.name if category }}" required />
+  </label>
+  <label>Description
+    <input type="text" name="description" value="{{ category.description if category }}" required />
+  </label>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+{% endblock %}

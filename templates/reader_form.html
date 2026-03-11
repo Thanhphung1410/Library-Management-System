@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>{% if reader %}Edit Reader{% else %}Add Reader{% endif %}</h1>
+<form method="post" class="form">
+  <label>Full Name
+    <input type="text" name="full_name" value="{{ reader.full_name if reader }}" required />
+  </label>
+  <label>Class
+    <input type="text" name="class_name" value="{{ reader.class_name if reader }}" required />
+  </label>
+  <label>Birth Date
+    <input type="date" name="birth_date" value="{{ reader.birth_date if reader }}" required />
+  </label>
+  <label>Gender
+    <select name="gender" required>
+      {% set g = reader.gender if reader else '' %}
+      <option value="" disabled {% if g == '' %}selected{% endif %}>Select</option>
+      <option value="Male" {% if g == 'Male' %}selected{% endif %}>Male</option>
+      <option value="Female" {% if g == 'Female' %}selected{% endif %}>Female</option>
+      <option value="Other" {% if g == 'Other' %}selected{% endif %}>Other</option>
+    </select>
+  </label>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+{% endblock %}

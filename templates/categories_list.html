@@ -1,0 +1,32 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>Categories</h1>
+  <a class="btn primary" href="{{ url_for('categories_new') }}">Add Category</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in categories %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.name }}</td>
+      <td>{{ c.description }}</td>
+      <td class="actions">
+        <a class="btn" href="{{ url_for('categories_edit', category_id=c.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('categories_delete', category_id=c.id) }}" onsubmit="return confirm('Delete category?');">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

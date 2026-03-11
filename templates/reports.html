@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+
+<h2>Most Borrowed Titles</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Borrow Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for t in top_titles %}
+    <tr>
+      <td>{{ t.name }}</td>
+      <td>{{ t.borrow_count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Readers With Unreturned Books</h2>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Reader</th>
+      <th>Class</th>
+      <th>Title</th>
+      <th>Borrow Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for u in unreturned %}
+    <tr>
+      <td>{{ u.full_name }}</td>
+      <td>{{ u.class_name }}</td>
+      <td>{{ u.title_name }}</td>
+      <td>{{ u.borrow_date }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

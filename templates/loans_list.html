@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>Loans</h1>
+  <a class="btn primary" href="{{ url_for('loans_new') }}">New Loan</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Reader</th>
+      <th>Title</th>
+      <th>Copy ID</th>
+      <th>Librarian</th>
+      <th>Borrow Date</th>
+      <th>Status</th>
+      <th>Return Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in loans %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.reader_name }}</td>
+      <td>{{ l.title_name }}</td>
+      <td>{{ l.copy_code }}</td>
+      <td>{{ l.librarian_name }}</td>
+      <td>{{ l.borrow_date }}</td>
+      <td>{{ l.status }}</td>
+      <td>{{ l.return_date or '-' }}</td>
+      <td class="actions">
+        {% if l.status == 'borrowed' %}
+        <form method="post" action="{{ url_for('loans_return', loan_id=l.id) }}" onsubmit="return confirm('Mark as returned?');">
+          <button class="btn" type="submit">Return</button>
+        </form>
+        {% else %}
+        <span class="muted">Closed</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

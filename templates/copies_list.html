@@ -1,0 +1,34 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>Copies</h1>
+  <a class="btn primary" href="{{ url_for('copies_new') }}">Add Copy</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Received Date</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in copies %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.title_name }}</td>
+      <td>{{ c.status }}</td>
+      <td>{{ c.received_date }}</td>
+      <td class="actions">
+        <a class="btn" href="{{ url_for('copies_edit', copy_id=c.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('copies_delete', copy_id=c.id) }}" onsubmit="return confirm('Delete copy?');">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>{% if copy %}Edit Copy{% else %}Add Copy{% endif %}</h1>
+<form method="post" class="form">
+  <label>Title
+    <select name="title_id" required>
+      {% for t in titles %}
+      <option value="{{ t.id }}" {% if copy and copy.title_id == t.id %}selected{% endif %}>{{ t.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Status
+    {% set st = copy.status if copy else 'available' %}
+    <select name="status" required>
+      <option value="available" {% if st == 'available' %}selected{% endif %}>available</option>
+      <option value="borrowed" {% if st == 'borrowed' %}selected{% endif %}>borrowed</option>
+      <option value="lost" {% if st == 'lost' %}selected{% endif %}>lost</option>
+      <option value="damaged" {% if st == 'damaged' %}selected{% endif %}>damaged</option>
+    </select>
+  </label>
+  <label>Received Date
+    <input type="date" name="received_date" value="{{ copy.received_date if copy }}" required />
+  </label>
+  <button class="btn primary" type="submit">Save</button>
+</form>
+{% endblock %}

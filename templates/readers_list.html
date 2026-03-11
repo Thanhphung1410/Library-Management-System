@@ -1,0 +1,36 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<div class="title-row">
+  <h1>Readers</h1>
+  <a class="btn primary" href="{{ url_for('readers_new') }}">Add Reader</a>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Class</th>
+      <th>Birth Date</th>
+      <th>Gender</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in readers %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td>{{ r.full_name }}</td>
+      <td>{{ r.class_name }}</td>
+      <td>{{ r.birth_date }}</td>
+      <td>{{ r.gender }}</td>
+      <td class="actions">
+        <a class="btn" href="{{ url_for('readers_edit', reader_id=r.id) }}">Edit</a>
+        <form method="post" action="{{ url_for('readers_delete', reader_id=r.id) }}" onsubmit="return confirm('Delete reader?');">
+          <button class="btn danger" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

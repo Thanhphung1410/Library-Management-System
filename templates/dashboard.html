@@ -1,0 +1,10 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="stat">Readers <span>{{ stats.readers }}</span></div>
+  <div class="stat">Titles <span>{{ stats.titles }}</span></div>
+  <div class="stat">Copies <span>{{ stats.copies }}</span></div>
+  <div class="stat">Active Loans <span>{{ stats.active_loans }}</span></div>
+</div>
+{% endblock %}

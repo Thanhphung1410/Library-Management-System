@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1>New Loan</h1>
+<form method="post" class="form">
+  <label>Reader
+    <select name="reader_id" required>
+      {% for r in readers %}
+      <option value="{{ r.id }}">{{ r.full_name }} ({{ r.class_name }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Copy
+    <select name="copy_id" required>
+      {% for c in copies %}
+      <option value="{{ c.id }}">{{ c.title_name }} - Copy {{ c.id }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="btn primary" type="submit">Create Loan</button>
+</form>
+{% endblock %}
